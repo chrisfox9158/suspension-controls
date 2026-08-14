@@ -19,3 +19,8 @@ def test_draw_roughness_range(rng):
 
     average = sum(roughness_vals) / len(roughness_vals)
     assert abs(average - 0.5) < 0.15
+
+def test_map_roughness_extremes():
+    min_width, max_width = 0.1, 20
+    assert map_roughness(0, min_width, max_width) == pytest.approx(max_width)
+    assert map_roughness(1, min_width, max_width) == pytest.approx(min_width)
