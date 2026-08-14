@@ -28,3 +28,9 @@ def test_map_roughness_extremes():
 @pytest.mark.parametrize("sigma", [0.5, 2, 8])
 def test_build_kernel_sum(sigma):
     assert sum(build_kernel(sigma)) == pytest.approx(1)
+
+def test_generate_road_reproducible():
+    x1, r1 = generate_road(seed=7, steps=250, roughness=0.5)
+    x2, r2 = generate_road(seed=7, steps=250, roughness=0.5)
+    assert np.array_equal(x1, x2)
+    assert r1 == r2
