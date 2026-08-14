@@ -34,3 +34,8 @@ def test_generate_road_reproducible():
     x2, r2 = generate_road(seed=7, steps=250, roughness=0.5)
     assert np.array_equal(x1, x2)
     assert r1 == r2
+
+@pytest.mark.parametrize("steps", [100, 250, 1000, 5000])
+def test_generate_road_length(steps):
+    x, r = generate_road(seed=0, steps=steps, roughness=0.5)
+    assert len(x) == steps
