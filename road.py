@@ -26,3 +26,18 @@ def gaussian_road(rng, sigma, steps, amplitude_scale):
     sum_sq = sum(i ** 2 for i in kernel)
     smoothed = smoothed / np.sqrt(sum_sq)
     return smoothed * amplitude_scale
+
+def compute_max_width(steps, max_radius_fraction):
+    scaled_radius = max_radius_fraction * steps
+    max_width = scaled_radius / 3
+    return max_width
+
+def generate_road(seed, steps, roughness=None):
+    rng = np.random.default_rng(seed)
+    if roughness is None:
+        roughness = draw_roughness(rng, ROAD_SPECS["default_alpha"], ROAD_SPECS["default_beta"])
+
+    max_width = compute_max_width(steps, ROAD_SPECS["max_radius_fraction"])
+    sigma = map_roughness(roughness, ROAD_SPECS["min_width"], max_width)
+    x_r = gaussian_road(rng, sigma, steps, ROAD_SPECS["amplitude_scale"])
+    return x_r, roughness
