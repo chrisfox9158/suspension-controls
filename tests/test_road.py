@@ -38,7 +38,7 @@ def test_generate_road_reproducible():
 @pytest.mark.parametrize("steps", [100, 250, 1000, 5000])
 def test_generate_road_length(steps):
     x, r = generate_road(seed=0, steps=steps, roughness=0.5)
-    assert len(x) == steps
+    assert len(x) == steps + 1
 
 @pytest.mark.parametrize("steps", [5000, 10000, 25000])
 def test_amplitude_across_steps(steps):

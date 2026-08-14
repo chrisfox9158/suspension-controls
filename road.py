@@ -37,7 +37,7 @@ def generate_road(seed, steps, roughness=None):
     if roughness is None:
         roughness = draw_roughness(rng, ROAD_SPECS["default_alpha"], ROAD_SPECS["default_beta"])
 
-    max_width = compute_max_width(steps, ROAD_SPECS["max_radius_fraction"])
+    max_width = compute_max_width(steps + 1, ROAD_SPECS["max_radius_fraction"])
     sigma = map_roughness(roughness, ROAD_SPECS["min_width"], max_width)
-    x_r = gaussian_road(rng, sigma, steps, ROAD_SPECS["amplitude_scale"])
+    x_r = gaussian_road(rng, sigma, steps + 1, ROAD_SPECS["amplitude_scale"])
     return x_r, roughness
