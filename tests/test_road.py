@@ -39,3 +39,22 @@ def test_generate_road_reproducible():
 def test_generate_road_length(steps):
     x, r = generate_road(seed=0, steps=steps, roughness=0.5)
     assert len(x) == steps
+
+@pytest.mark.parametrize("steps", [5000, 10000, 25000])
+def test_road_amplitudes(steps):
+    max_width = compute_max_width(steps, ROAD_SPECS["max_radius_fraction"])
+    sigma = map_roughness(0.2, ROAD_SPECS["min_width"], max_width)
+    radius = round(3 * sigma)
+
+    ratios_f = []
+    ratios_l = []
+    for seed in range(5):
+        x, r = generate_road(seed=seed, steps=steps, roughness=0.2)
+        first = x[:radius * 3]
+        last = x[-radius * 3:]
+        mid = x[len(x) // 2 - radius * 3 // 2 : len(x) // 2 + radius * 3 // 2]
+        ratios_f.append(np.std(first) / np.std(mid))
+        ratios_l.append(np.std(last) / np.std(mid))
+
+    assert np.mean(ratios_f) == pytest.approx(1, rel=1.0)
+    assert np.mean(ratios_l) == pytest.approx(1, rel=1.0)
