@@ -4,4 +4,7 @@ version = "0.1.0"
 description = "PID vs TD3 control benchmarked on a quarter-car suspension model across comfort-handling tradeoff"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "numpy>=2.5.2",
+    "torch>=2.13.0",
+]
