@@ -24,3 +24,7 @@ def test_map_roughness_extremes():
     min_width, max_width = 0.1, 20
     assert map_roughness(0, min_width, max_width) == pytest.approx(max_width)
     assert map_roughness(1, min_width, max_width) == pytest.approx(min_width)
+
+@pytest.mark.parametrize("sigma", [0.5, 2, 8])
+def test_build_kernel_sum(sigma):
+    assert sum(build_kernel(sigma)) == pytest.approx(1)
