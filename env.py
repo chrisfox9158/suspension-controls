@@ -3,7 +3,7 @@ from config import PLANT_SPECS
 from dataclasses import dataclass
 
 class Env:
-    def __init__(self, road):
+    def __init__(self):
         self.m_s = PLANT_SPECS["m_s"]
         self.m_u = PLANT_SPECS["m_u"]
         self.k_s = PLANT_SPECS["k_s"]
