@@ -3,7 +3,7 @@ from config import PLANT_SPECS
 from dataclasses import dataclass
 
 class Env:
-    def __init__(self):
+    def __init__(self, road):
         self.m_s = PLANT_SPECS["m_s"]
         self.m_u = PLANT_SPECS["m_u"]
         self.k_s = PLANT_SPECS["k_s"]
@@ -11,9 +11,9 @@ class Env:
         self.k_t = PLANT_SPECS["k_t"]
 
         self.dt = 0.001
-        self.state = []
-        self.x_r = []
+        self.state = np.zeros(4)
         self.step_idx = 0
+        self.x_r = None
 
     def _derivatives(self, state: np.ndarray, u: float, x_r: float) -> np.ndarray:
         x1, x2, x3, x4 = state
@@ -62,6 +62,12 @@ class Env:
             control_force = u,
             done = done
         )
+
+    def reset(self, road):
+        self.x_r = road
+        self.step_idx = 0
+        self.state = np.zeros(4)
+        return self.state
 
 @dataclass
 class StepInfo:
