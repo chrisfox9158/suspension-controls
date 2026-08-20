@@ -13,7 +13,6 @@ class Env:
         self.dt = 0.001
         self.state = np.zeros(4)
         self.step_idx = 0
-        self.x_r = None
 
     def _derivatives(self, state: np.ndarray, u: float, x_r: float) -> np.ndarray:
         x1, x2, x3, x4 = state
