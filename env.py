@@ -1,5 +1,6 @@
 import numpy as np
 from config import PLANT_SPECS
+from dataclasses import dataclass
 
 class Env:
     def __init__(self):
@@ -11,6 +12,8 @@ class Env:
 
         self.dt = 0.001
         self.state = []
+        self.x_r = []
+        self.step_idx = 0
 
     def _derivatives(self, state: np.ndarray, u: float, x_r: float) -> np.ndarray:
         x1, x2, x3, x4 = state
@@ -36,4 +39,34 @@ class Env:
         k4 = self._derivatives(s4, u, x_r_next)
 
         new_state = state + (self.dt / 6) * (k1 + (2 * k2) + (2 * k3) + k4)
-        return new_state
+        return new_state, k1
+
+    def step(self, u):
+        x_r = self.x_r[self.step_idx]
+        x_r_next = self.x_r[self.step_idx + 1]
+
+        new_state, k1 = self._rk4_step(self.state, u, x_r, x_r_next)
+        self.state = new_state
+
+        self.step_idx += 1
+        done = self.step_idx >= len(self.x_r) - 1
+        info = self._build_info(k1, x_r, u, done)
+
+        return self.state, info
+
+    def _build_info(self, k1, x_r, u, done):
+        return StepInfo(
+            sprung_accel = float(k1[1]),
+            tire_deflection = float(self.state[2] - x_r),
+            road_state = x_r,
+            control_force = u,
+            done = done
+        )
+
+@dataclass
+class StepInfo:
+    sprung_accel: float
+    tire_deflection: float
+    road_state: float
+    control_force: float
+    done: bool
