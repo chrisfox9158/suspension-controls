@@ -382,6 +382,11 @@ wheels = [
 ]
 
 [[package]]
+name = "pidkit"
+version = "0.2.1"
+source = { git = "https://github.com/chrisfox9158/pidkit.git#583a14740dd69655237abf8feb3e35049554f920" }
+
+[[package]]
 name = "pluggy"
 version = "1.6.0"
 source = { registry = "https://pypi.org/simple" }
@@ -430,6 +435,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "numpy" },
+    { name = "pidkit" },
     { name = "torch" },
 ]
 
@@ -441,6 +447,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "numpy", specifier = ">=2.5.2" },
+    { name = "pidkit", git = "https://github.com/chrisfox9158/pidkit.git" },
     { name = "torch", specifier = ">=2.13.0" },
 ]
 
